@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://pbs.twimg.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Astra Videos · Thư viện video và prompt GPT-6.3 Astra</title>
+  <meta name="description" content="Khám phá video GPT-6.3 Astra, tìm prompt, xem bài đăng gốc và lưu các dự án 3D, game, dựng phim và mô phỏng yêu thích.">
+  <link rel="icon" href="./astra.svg">
+  <link rel="preconnect" href="https://pbs.twimg.com">
+  <link rel="preload" href="./fonts/BeVietnamPro-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./gallery.css">
+  <script src="./gallery.js" defer></script>
+</head>
+<body>
+  <a href="#library" class="skip">Đến thư viện</a>
+  <header class="top">
+    <div class="wrap toolbar">
+      <a class="brand" href="./" aria-label="Astra Videos, trang chủ"><img src="./astra.svg" width="37" height="37" alt="">Astra Videos</a>
+      <nav aria-label="Thư viện">
+        <button id="explore" aria-pressed="true"><i data-icon="compass"></i> Khám phá</button>
+        <button id="saved" aria-pressed="false" aria-label="Đã lưu"><i data-icon="bookmark"></i><span>Đã lưu</span></button>
+      </nav>
+      <label class="search">
+        <i data-icon="search"></i>
+        <input type="search" id="search" placeholder="Tìm video, tác giả, công cụ..." aria-label="Tìm video, tác giả, công cụ" autocomplete="off" maxlength="120">
+        <kbd>/</kbd>
+      </label>
+      <a class="git" href="https://github.com/tuanmadang-ux/awesome-astra6-3-videos" aria-label="Mở kho GitHub" title="Mở kho GitHub" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="hero" class="hero" aria-label="Video nổi bật" aria-roledescription="Băng chuyền" hidden>
+      <div id="cover"></div>
+      <div class="feature">
+        <div class="eyebrow"><i data-icon="spark"></i> Nổi bật <span></span> <b>GPT-6.3 Astra</b></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="featureTitle"></h2>
+          <div id="featureInfo" class="meta"></div>
+        </div>
+        <div class="actions">
+          <a id="watch" class="btn hot" target="_blank" rel="noopener noreferrer"><i data-icon="play"></i> Xem trên X</a>
+          <a id="prompt" class="btn glass" target="_blank" rel="noopener noreferrer"><i data-icon="terminal"></i> Xem prompt</a>
+        </div>
+      </div>
+      <div class="slider"><div id="dots"></div>
+        <button id="prev" class="glass circle" aria-label="Video trước"><i data-icon="left"></i></button>
+        <button id="next" class="glass circle" aria-label="Video tiếp theo"><i data-icon="right"></i></button>
+      </div>
+    </section>
+    <section id="library" aria-labelledby="heading" tabindex="-1">
+      <div class="section-title">
+        <h1 id="heading">Thư viện video</h1><span id="count" aria-live="polite" aria-atomic="true"></span>
+        <div class="options">
+          <label class="switch"><input type="checkbox" id="withPrompt" role="switch"><span></span>Có prompt</label>
+          <label class="sort">
+            <i data-icon="sort"></i>
+            <select id="order" aria-label="Sắp xếp video">
+              <option value="picked">Đề xuất</option>
+              <option value="views">Lượt xem</option>
+              <option value="likes">Lượt thích</option>
+              <option value="latest">Mới nhất</option>
+            </select>
+            <i data-icon="down"></i>
+          </label>
+          <button class="filter open-filter" popovertarget="filters" aria-label="Bộ lọc chi tiết" title="Bộ lọc chi tiết"><i data-icon="tune"></i></button>
+          <div id="filters" popover>
+            <div class="row"><strong>Bộ lọc chi tiết</strong><button popovertarget="filters" popovertargetaction="hide" aria-label="Đóng bộ lọc"><i data-icon="close"></i></button></div>
+            <label>Loại prompt<select id="kind"><option value="">Tất cả</option><option value="full">Đầy đủ</option><option value="brief">Ngắn</option></select></label>
+            <label>So sánh với<select id="rival"><option value="">Tất cả video</option><option value="any">Có so sánh</option></select></label>
+            <button class="btn subtle" id="clearAdvanced">Xóa bộ lọc chi tiết</button>
+          </div>
+        </div>
+      </div>
+      <div id="tags" role="group" aria-label="Danh mục"></div>
+      <div id="grid" aria-busy="true"></div>
+      <div id="state" role="status"><p id="message">Đang tải thư viện…</p><button class="btn subtle" id="reset" hidden>Đặt lại</button></div>
+      <button class="btn subtle" id="more" hidden>Xem thêm <i data-icon="down"></i></button>
+      <noscript>Hãy bật JavaScript để xem thư viện hoặc mở kho GitHub ở đầu trang.</noscript>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div>Dữ liệu từ <a href="https://github.com/zhuyansen/awesome-astra6-3-videos" target="_blank" rel="noopener noreferrer">JasonZhu.AI</a> <span id="date"></span></div>
+    <div>Video và prompt thuộc về tác giả gốc. <a href="https://github.com/zhuyansen/awesome-astra6-3-videos/issues" target="_blank" rel="noopener noreferrer">Báo lỗi dữ liệu</a></div>
+  </footer>
+  <dialog id="details" aria-labelledby="detailTitle">
+    <button class="glass circle" id="close" aria-label="Đóng thông tin" autofocus><i data-icon="close"></i></button>
+    <div id="detailBody"></div>
+  </dialog>
+  <template id="videoCard">
+    <article>
+      <button class="inspect">
+        <span class="thumb"></span>
+        <strong class="name"></strong>
+      </button>
+      <button class="mark"><i data-icon="bookmark"></i></button>
+      <div class="meta"></div>
+    </article>
+  </template>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
